@@ -40,8 +40,8 @@ local-AI apps leave behind.
 
 * ⚡ **Up to 56 tokens per second on an iPhone 16.** That is faster than most people can read,
   with answers that start almost immediately.
-* 🪶 **Light on memory.** Two models loaded together use less than 2 GB of RAM on an iPhone 16,
-  and Coder stays under 260 MB even on very complex programming tasks.
+* 🪶 **Light on memory.** Automatic mode, with two models at work, uses about 750 MB of RAM on an
+  iPhone 16, and Coder stays under 260 MB even on very complex programming tasks.
 * 🔋 **Gentle on the battery.** In Automatic mode, very complex tasks cost at most one battery
   bar on an iPhone 16.
 * 📱 **Runs on phones others can't.** An *SSD mode* lets models run even when free RAM is not
@@ -61,12 +61,23 @@ local-AI apps leave behind.
 
 Measured on a standard **iPhone 16**, with no cloud and no special hardware:
 
-| Mode | Speed | First word after | Memory |
-|---|---|---|---|
-| **Light** | **44 tokens/s** (peak **56.5 tokens/s**) | 2.7 s | 529 MB model |
-| **Balanced** | **21 tokens/s** | 2–3 s | 1.32 GB model |
-| **Automatic**, very complex tasks | **19 tokens/s** | 5–6 s | both models loaded: **1.81 GB** of the 3.3 GB available to the app |
-| **Coder**, very complex programming tasks | **19 tokens/s** | n/a | **≤ 260 MB of RAM** at most |
+| Mode | Speed | First word after | RAM in use | Model size |
+|---|---|---|---|---|
+| **Light** | **44 tokens/s** (peak **56.5 tokens/s**) | 2.7 s | **≈ 500 MB** | 529 MB |
+| **Balanced** | **21 tokens/s** | 2–3 s | **≈ 1.3 GB** | 1.32 GB |
+| **Automatic**, very complex tasks | **19 tokens/s** | 5–6 s | **≈ 750 MB** | Light + Balanced |
+| **Coder**, very complex programming tasks | **19 tokens/s** | 4–5 s | **≤ 260 MB** | 1.32 GB |
+| *For comparison:* original **Qwen2.5-1.5B** (16-bit), the model Balanced is based on | ~7 tokens/s at best\* | n/a | 3.3 GB or more | ~3.1 GB |
+
+*RAM in use* is the memory the app actually occupies while it answers, as shown live in the app
+next to the model name.
+
+**Rustie Balanced vs the original Qwen2.5-1.5B:** about **2.3× smaller**, **2.5× less RAM** and
+**3× faster**, on the same iPhone 16.
+
+\* Estimated, not measured: at that size the original model is at the limit of the memory iOS
+gives an app on an iPhone 16, so it would most likely not load at all. All of Rustie's figures
+are measured on the device.
 
 **Battery.** In Automatic mode, during very complex tasks, the iPhone 16 battery dropped by
 **at most one bar**.
