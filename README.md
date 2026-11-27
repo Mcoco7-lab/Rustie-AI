@@ -40,7 +40,10 @@ local-AI apps leave behind.
 
 * ⚡ **Up to 56 tokens per second on an iPhone 16.** That is faster than most people can read,
   with answers that start almost immediately.
-* 🪶 **Light on memory.** Two models loaded together use less than 2 GB of RAM on an iPhone 16.
+* 🪶 **Light on memory.** Two models loaded together use less than 2 GB of RAM on an iPhone 16,
+  and Coder stays under 260 MB even on very complex programming tasks.
+* 🔋 **Gentle on the battery.** In Automatic mode, very complex tasks cost at most one battery
+  bar on an iPhone 16.
 * 📱 **Runs on phones others can't.** An *SSD mode* lets models run even when free RAM is not
   enough, so 4 GB devices are supported too.
 * 🔒 **Private by design.** Everything happens on the device. Chats are stored encrypted, and
@@ -58,11 +61,15 @@ local-AI apps leave behind.
 
 Measured on a standard **iPhone 16**, with no cloud and no special hardware:
 
-| Model | Speed | First word after | Size |
+| Mode | Speed | First word after | Memory |
 |---|---|---|---|
-| **Light** | **44 tokens/s** (peak **56.5 tokens/s**) | 2.7 s | 529 MB |
-| **Balanced** | **18 tokens/s** | 8.1 s | 1.32 GB |
-| Both models loaded together | n/a | n/a | **1.81 GB** of the 3.3 GB of RAM available to the app |
+| **Light** | **44 tokens/s** (peak **56.5 tokens/s**) | 2.7 s | 529 MB model |
+| **Balanced** | **21 tokens/s** | 2–3 s | 1.32 GB model |
+| **Automatic**, very complex tasks | **19 tokens/s** | 5–6 s | both models loaded: **1.81 GB** of the 3.3 GB available to the app |
+| **Coder**, very complex programming tasks | **19 tokens/s** | n/a | **≤ 260 MB of RAM** at most |
+
+**Battery.** In Automatic mode, during very complex tasks, the iPhone 16 battery dropped by
+**at most one bar**.
 
 Rustie runs at speeds limited only by the phone's own hardware. The app measures each device
 on its own and picks the fastest settings automatically, and a built-in speed test shows the
