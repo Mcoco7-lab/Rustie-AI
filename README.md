@@ -40,8 +40,8 @@ local-AI apps leave behind.
 
 * ⚡ **Up to 56 tokens per second on an iPhone 16.** That is faster than most people can read,
   with answers that start almost immediately.
-* 🪶 **Light on memory.** Automatic mode, with two models at work, uses about 750 MB of RAM on an
-  iPhone 16, and Coder stays under 260 MB even on very complex programming tasks.
+* 🪶 **Light on memory.** Light uses about 570 MB of RAM on an iPhone 16, Balanced about 1.2 GB,
+  and Coder stays under 260 MB even on very complex programming tasks.
 * 🔋 **Gentle on the battery.** In Automatic mode, very complex tasks cost at most one battery
   bar on an iPhone 16.
 * 📱 **Runs on phones others can't.** An *SSD mode* lets models run even when free RAM is not
@@ -54,6 +54,10 @@ local-AI apps leave behind.
   AI frameworks.
 * 🌍 **Speaks your language.** The app is available in 6 languages, with automatic on-device
   translation of your messages.
+* 🚀 **Reads your message in one go.** Rustie reads what you write, your files and the chat
+  history in blocks instead of word by word, so answers start sooner, with exactly the same result.
+* ▶️ **Runs the code it writes.** Coder can run Python, JavaScript and web pages right in the chat,
+  offline, in a built-in terminal.
 
 ---
 
@@ -63,17 +67,22 @@ Measured on a standard **iPhone 16**, with no cloud and no special hardware:
 
 | Mode | Speed | First word after | RAM in use | Model size |
 |---|---|---|---|---|
-| **Light** | **44 tokens/s** (peak **56.5 tokens/s**) | 2.7 s | **≈ 500 MB** | 529 MB |
-| **Balanced** | **21 tokens/s** | 2–3 s | **≈ 1.3 GB** | 1.32 GB |
-| **Automatic**, very complex tasks | **19 tokens/s** | 5–6 s | **≈ 750 MB** | Light + Balanced |
+| **Light** | **40 tokens/s** (peak **56.5 tokens/s**) | **0.1 s**† | **≈ 570 MB** | 529 MB |
+| **Balanced**, complex tasks | **16 tokens/s** | **2 s** | **≈ 1.2 GB** | 1.32 GB |
+| **Automatic** | **44 tokens/s** | n/a | **≈ 1.8 GB** (both models ready) | Light + Balanced |
+| **Automatic**, very complex tasks | **19 tokens/s** | 8 s | n/a | Light + Balanced |
 | **Coder**, very complex programming tasks | **19 tokens/s** | 4–5 s | **≤ 260 MB** | 1.32 GB |
 | *For comparison:* original **Qwen2.5-1.5B** (16-bit), the model Balanced is based on | ~7 tokens/s at best\* | n/a | 3.3 GB or more | ~3.1 GB |
 
 *RAM in use* is the memory the app actually occupies while it answers, as shown live in the app
 next to the model name.
 
-**Rustie Balanced vs the original Qwen2.5-1.5B:** about **2.3× smaller**, **2.5× less RAM** and
-**3× faster**, on the same iPhone 16.
+† With the built-in speed test (a short message). Rustie reads your message, files and chat
+history in blocks rather than word by word, so the first word arrives sooner; longer and more
+complex requests take a little more.
+
+**Rustie Balanced vs the original Qwen2.5-1.5B:** about **2.3× smaller**, **2.7× less RAM** and
+**more than 2× faster** even on complex tasks, on the same iPhone 16.
 
 \* Estimated, not measured: at that size the original model is at the limit of the memory iOS
 gives an app on an iPhone 16, so it would most likely not load at all. All of Rustie's figures
@@ -119,7 +128,8 @@ mobile. They stay within about 1–2 % of the original models' quality.
 * Attach **photos** or take them with the camera. Text in images is read on the device.
 * Dictate your messages with the microphone.
 * **Send to Rustie:** share text and files from other apps.
-* Image creation with Apple Intelligence, on supported devices.
+* Image creation with Apple Intelligence, on supported devices. Tap an image to see it full
+  screen, share it, save it to Photos or ask Rustie about it.
 
 ### Languages and translation
 * The app comes in **English, Italian, Spanish, French, German and Portuguese (Brazil)**. You can
@@ -134,6 +144,12 @@ mobile. They stay within about 1–2 % of the original models' quality.
 * An optional expansion for programmers, with a **terminal-style interface**.
 * Syntax highlighting, code blocks you can copy, and its own app icons.
 * In Automatic mode Rustie switches to Coder by itself when you ask for code.
+* **Run the code:** a ▶ Run button next to Copy runs **Python, JavaScript and HTML** in a built-in
+  terminal, with live output, errors with line numbers and **interactive input** (`input()`,
+  `prompt()`), typed at a blinking cursor like in a real terminal.
+* Programs run offline in a sandbox, separate from the AI, and only after the answer is complete.
+  Programs that never end or need too much memory are stopped with a clear message.
+* The terminal follows the Coder theme: dark, light or automatic.
 
 ### Make it yours
 * Light, dark or automatic theme, with a separate theme for Coder.
@@ -148,7 +164,8 @@ mobile. They stay within about 1–2 % of the original models' quality.
 * A model menu with icons, and a Dock icon that follows the system theme.
 
 ### Smart and careful
-* **Overheating protection** slows Rustie down if the device gets hot.
+* **Overheating protection** slows Rustie down if the device gets hot, and a notice tells you
+  when the phone is warming up and how to help it cool down.
 * **SSD mode** lets large models run on devices with little free RAM.
 * Notifications tell you when an answer is ready while the app is in the background.
 * "Erase all data" removes everything, chats, memory, models and settings, in one step.
