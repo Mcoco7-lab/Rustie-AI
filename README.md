@@ -52,7 +52,7 @@ local-AI apps leave behind.
   is sent, only when you ask for it.
 * 🦀 **Built in Rust.** The engine is memory-safe, has no runtime pauses and uses no third-party
   AI frameworks.
-* 🌍 **Speaks your language.** The app is available in 6 languages (English, Italian, Spanish, French, German, Portuguese (Brazil), with automatic on-device translation of your messages.
+* 🌍 **Speaks your language.** The app is available in 6 languages (English, Italian, Spanish, French, German, Portuguese (Brazil)), with automatic on-device translation of your messages.
 * 🚀 **Reads your message in one go.** Rustie reads what you write, your files and the chat
   history in blocks instead of word by word, so answers start sooner, with exactly the same result.
 * ▶️ **Runs the code it writes.** Coder can run Python, JavaScript and web pages right in the chat,
