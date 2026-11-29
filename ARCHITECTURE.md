@@ -60,7 +60,7 @@
 | **1 · App** | Prepares your message and shows the answer: chat, files, photos, voice, translation, history | Swift and SwiftUI, Liquid Glass, Apple's on-device frameworks |
 | **2 · Automatic mode** | Chooses the right model for every message | Swift, a rule-based router with no extra model |
 | **3 · Rustie Core** | Runs the language model: reads, thinks and writes | Rust, standard library only, about 7,000 lines |
-| **4 · Device** | Provides the computing power, the memory and the storage | ARM processor (CPU only), RAM, internal storage |
+| **4 · Device** | Provides the computing power, the memory and the storage | ARM or Intel/AMD processor (CPU only), RAM, storage |
 
 The layers talk to each other through narrow, well-defined interfaces. The app calls the engine
 through a small C interface, and the engine calls nothing but the operating system.
@@ -187,14 +187,16 @@ The engine is compiled as a static library. The app talks to it through a small 
 ## 7. Layer 4 · The device
 
 Rustie runs on the **processor (CPU)**. It needs no graphics card and no Neural Engine, which
-makes its behaviour the same on every device and leaves the GPU free for the interface.
+makes its behaviour the same on every device and leaves the GPU free for the interface. On ARM
+processors it uses code written for ARM; on Intel and AMD it picks the fastest instructions the
+processor offers (AVX2, and AVX-VNNI on recent Intel chips) when it starts.
 
 | Device | Status |
 |---|---|
 | iPhone and iPad (4 GB of RAM and up) | ✓ |
 | Mac with Apple silicon | ✓ |
 | ARM Linux boards, such as the Arduino UNO Q (4 GB) | ✓ |
-| Intel and AMD (x86) | Coming soon |
+| Windows, Linux and Intel Macs with Intel or AMD processors (x86-64) | ✓ (AVX2, AVX-VNNI) |
 
 The app measures each device with a built-in speed test and picks the fastest settings for it.
 
@@ -260,10 +262,11 @@ In Automatic mode, very complex tasks cost at most one battery bar. See the
 
 ## 12. Platforms and roadmap
 
-* **Today:** iPhone, iPad and Mac app; command-line tools for Mac and ARM Linux.
+* **Today:** iPhone, iPad and Mac app; the Rustie Core command-line program for macOS, Windows and Linux,
+  on ARM and on Intel and AMD processors.
 * **Rustie Core for companies:** the same engine, to run a company's own models on its own
   hardware. Contact us for details.
-* **Next:** x86 support (Intel and AMD) and the public release of the app and its models.
+* **Next:** the public release of the app and its models.
 
 ---
 

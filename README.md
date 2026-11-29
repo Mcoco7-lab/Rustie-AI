@@ -52,8 +52,8 @@ Rustie is built in four layers, and all of them run on your device:
    writes the answer word by word.
 4. **Your device** provides the ARM processor, the memory and the storage. No GPU and no cloud.
 
-Rustie runs on ARM processors: iPhone, iPad, Apple-silicon Macs and boards like the Arduino UNO Q.
-Support for x86 is coming soon.
+Rustie runs on ARM processors (iPhone, iPad, Apple-silicon Macs and boards like the Arduino UNO Q)
+and, through Rustie Core, on Windows, Linux and Intel Mac computers with Intel and AMD processors.
 
 📐 **[Read the full architecture guide →](ARCHITECTURE.md)**
 
@@ -69,6 +69,8 @@ Support for x86 is coming soon.
   bar on an iPhone 16.
 * 📱 **Runs on phones others can't.** An *SSD mode* lets models run even when free RAM is not
   enough, so 4 GB devices are supported too.
+* 💻 **On computers too.** The same engine runs on Macs and on Windows and Linux PCs with Intel or
+  AMD processors: **134 tokens per second** on a MacBook Air.
 * 🔒 **Private by design.** Everything happens on the device. Chats are stored encrypted, and
   emails, phone numbers, IBANs, card numbers and passwords are never saved.
 * ✈️ **Fully offline.** No network needed, ever. Web search is optional, and only your question
@@ -132,7 +134,20 @@ Rustie runs at speeds limited only by the phone's own hardware. The app measures
 on its own and picks the fastest settings automatically, and a built-in speed test shows the
 results.
 
-It also runs on iPads with 4 GB of RAM, on Apple-silicon Macs, and even on small ARM boards (Arduino Uno Q 4 GB).
+It also runs on iPads with 4 GB of RAM, on Apple-silicon Macs, on Windows and Linux PCs, and even on small ARM boards (Arduino Uno Q 4 GB).
+
+### On computers
+
+The same engine, as the Rustie Core command-line program:
+
+| Computer | Light | Balanced |
+|---|---|---|
+| **MacBook Air** (Apple silicon) | **134 tokens/s** · ≈ 554 MB | **43 tokens/s** · ≈ 1.3 GB |
+| Small cloud server (Intel Xeon, 2 cores, x86-64) | 17 tokens/s · ≈ 550 MB | 6 tokens/s · ≈ 1.3 GB |
+
+On Intel and AMD processors Rustie Core picks the fastest instructions available (AVX2, and
+AVX-VNNI on recent Intel chips) by itself. A desktop PC with more cores is faster than the small
+server above.
 
 ---
 
@@ -216,6 +231,22 @@ mobile. They stay within about 1–2 % of the original models' quality.
 * **No account, no tracking, no analytics.**
 * **Encrypted chats**, stored only on your device, with sensitive data removed before saving.
 * **Web search only when you ask.** Only the question is sent; your chats and files are not.
+
+---
+
+## Rustie Core for companies
+
+The engine behind Rustie is available to companies as **Rustie Core**. It runs a company's own
+language model (for example Qwen2.5 or Llama 3, including fine-tuned versions) on its own Macs,
+PCs, servers and devices, fully offline, with no GPU and no data leaving the building.
+
+| | |
+|---|---|
+| **Systems** | macOS, Windows and Linux; iPhone and iPad apps through the SDK |
+| **Processors** | ARM (Apple silicon, ARM servers and boards) and Intel or AMD (x86-64) |
+| **Getting started** | Three commands: `import` your model, `chat` with it, measure its `speed` |
+
+For an evaluation kit, write to **[rustie.ai.project@gmail.com](mailto:rustie.ai.project@gmail.com)**.
 
 ---
 
