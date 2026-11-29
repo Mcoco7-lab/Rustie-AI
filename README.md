@@ -52,8 +52,7 @@ local-AI apps leave behind.
   is sent, only when you ask for it.
 * 🦀 **Built in Rust.** The engine is memory-safe, has no runtime pauses and uses no third-party
   AI frameworks.
-* 🌍 **Speaks your language.** The app is available in 6 languages, with automatic on-device
-  translation of your messages.
+* 🌍 **Speaks your language.** The app is available in 6 languages (English, Italian, Spanish, French, German, Portuguese (Brazil), with automatic on-device translation of your messages.
 * 🚀 **Reads your message in one go.** Rustie reads what you write, your files and the chat
   history in blocks instead of word by word, so answers start sooner, with exactly the same result.
 * ▶️ **Runs the code it writes.** Coder can run Python, JavaScript and web pages right in the chat,
@@ -93,7 +92,7 @@ Measured on a standard **iPhone 16**, with no cloud and no special hardware:
 |---|---|---|---|---|
 | **Light** | **40 tokens/s** (peak **56.5 tokens/s**) | **0.1 s**† | **≈ 570 MB** | 529 MB |
 | **Balanced**, complex tasks | **16 tokens/s** | **2 s** | **≈ 1.2 GB** | 1.32 GB |
-| **Automatic** | **44 tokens/s** | n/a | **≈ 1.8 GB** (both models ready) | Light + Balanced |
+| **Automatic** | **44 tokens/s** | **2 s** | **≈ 1.8 GB** (both models ready) | Light + Balanced |
 | **Coder**, very complex programming tasks | **19 tokens/s** | 4–5 s | **≤ 260 MB** | 1.32 GB |
 
 *RAM in use* is the memory the app actually occupies while it answers, as shown live in the app
@@ -110,7 +109,7 @@ Rustie runs at speeds limited only by the phone's own hardware. The app measures
 on its own and picks the fastest settings automatically, and a built-in speed test shows the
 results.
 
-It also runs on iPads with 4 GB of RAM, on Apple-silicon Macs, and even on small ARM boards.
+It also runs on iPads with 4 GB of RAM, on Apple-silicon Macs, and even on small ARM boards (Arduino Uno Q 4 GB).
 
 ---
 
