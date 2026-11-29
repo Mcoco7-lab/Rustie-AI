@@ -36,6 +36,47 @@ local-AI apps leave behind.
 
 ---
 
+## Architecture
+
+Rustie is built in four layers, and all of them run on your device. Your message goes down the
+stack, and the answer comes back up word by word.
+
+```mermaid
+flowchart TB
+    U(["💬 Your message"])
+    subgraph device ["🔒 100% on your device · no cloud, no account, no servers"]
+        direction TB
+        A["<b>1 · The Rustie app</b><br/>Chat · Files and photos · Voice · Translation · Code runner<br/>iPhone, iPad and Mac, in 6 languages"]
+        B["<b>2 · Automatic mode</b><br/>Picks the right model for every message<br/>Light, 8-bit and fastest ⇄ Balanced, 6-bit and strongest · Coder"]
+        C["<b>3 · The Rustie engine, written in Rust</b><br/>Reads in blocks · Streams word by word · SSD mode · Heat protection"]
+        D["<b>4 · Your device</b><br/>ARM processor · Memory · Storage · Encrypted chats"]
+        A --> B --> C --> D
+    end
+    U --> A
+    D -.->|answer, word by word| A
+    classDef app fill:#eef4f4,stroke:#578988,color:#172022
+    classDef engine fill:#fbf3ec,stroke:#B87333,color:#172022
+    classDef dev fill:#172022,stroke:#172022,color:#ffffff
+    class A,B app
+    class C engine
+    class D dev
+    classDef msg fill:#B87333,stroke:#B87333,color:#ffffff
+    class U msg
+    style device fill:#f7f9f9,stroke:#578988,stroke-dasharray:5 4,color:#3f6c6b
+```
+
+| Layer | What it does |
+|---|---|
+| **1 · App** | The native interface on iPhone, iPad and Mac: chat, files and photos, voice, translation and the code runner. |
+| **2 · Automatic mode** | Sends quick questions to Light (8-bit, fastest) and hard ones to Balanced (6-bit, strongest), and switches to Coder for code. |
+| **3 · Engine** | Rustie's own engine, written from scratch in Rust for ARM processors, with no third-party AI frameworks. |
+| **4 · Device** | The processor, memory and storage you already have. No GPU, no cloud. |
+
+Rustie runs on ARM processors: iPhone, iPad, Apple-silicon Macs and boards like the Arduino UNO Q.
+Support for x86 is coming soon.
+
+---
+
 ## Highlights
 
 * ⚡ **Up to 56 tokens per second on an iPhone 16.** That is faster than most people can read,
@@ -169,7 +210,8 @@ mobile. They stay within about 1–2 % of the original models' quality.
 * Light, dark or automatic theme, with a separate theme for Coder.
 * **Six app icons**: automatic, light and dark, in a classic and a Coder version. The automatic
   icons follow light and dark mode on the Home Screen and in the Dock.
-* Four font styles, an edge light that shows the device load, and haptics.
+* Seven font styles (a modern one by default, plus serif, rounded and monospaced), an edge light
+  that shows the device load, and haptics.
 * An animated opening and a guided first setup covering language, name and model.
 
 ### Mac
