@@ -63,6 +63,30 @@ local-AI apps leave behind.
 
 ## Performance
 
+### Rustie vs the original model
+
+Balanced is based on **Qwen2.5-1.5B**. Here is the original model, as published with 16-bit
+weights, next to Rustie's Balanced and Automatic modes on the same **iPhone 16**:
+
+| | Original Qwen2.5-1.5B | Rustie Balanced | Rustie Automatic |
+|---|---|---|---|
+| Size on disk | ~3.1 GB | **1.32 GB** (2.3× smaller) | 1.85 GB (Light + Balanced) |
+| RAM in use | 3.3 GB or more | **≈ 1.2 GB** (2.7× less) | **≈ 1.8 GB** (both models ready) |
+| Speed | ~7 tokens/s at best\* | **16 tokens/s** on complex tasks (2.3× faster) | **44 tokens/s** (6× faster) |
+| Runs on an iPhone 16 | most likely not\* | ✓ | ✓ |
+| Hard questions answered by | the 1.5B model | the 1.5B model | the 1.5B model |
+| Easy questions answered by | the 1.5B model | the 1.5B model | the 0.5B model, about 2.5× faster |
+
+\* Estimated, not measured: at that size the original model is at the limit of the memory iOS
+gives an app on an iPhone 16, so it would most likely not load at all. All of Rustie's figures
+are measured on the device.
+
+In short: **Balanced** gives the same model in less than half the space and RAM, more than twice
+as fast. **Automatic** keeps the same quality on hard questions and answers everyday ones much
+faster, using more RAM because both models are ready.
+
+### Rustie models
+
 Measured on a standard **iPhone 16**, with no cloud and no special hardware:
 
 | Mode | Speed | First word after | RAM in use | Model size |
@@ -70,9 +94,7 @@ Measured on a standard **iPhone 16**, with no cloud and no special hardware:
 | **Light** | **40 tokens/s** (peak **56.5 tokens/s**) | **0.1 s**† | **≈ 570 MB** | 529 MB |
 | **Balanced**, complex tasks | **16 tokens/s** | **2 s** | **≈ 1.2 GB** | 1.32 GB |
 | **Automatic** | **44 tokens/s** | n/a | **≈ 1.8 GB** (both models ready) | Light + Balanced |
-| **Automatic**, very complex tasks | **19 tokens/s** | 8 s | n/a | Light + Balanced |
 | **Coder**, very complex programming tasks | **19 tokens/s** | 4–5 s | **≤ 260 MB** | 1.32 GB |
-| *For comparison:* original **Qwen2.5-1.5B** (16-bit), the model Balanced is based on | ~7 tokens/s at best\* | n/a | 3.3 GB or more | ~3.1 GB |
 
 *RAM in use* is the memory the app actually occupies while it answers, as shown live in the app
 next to the model name.
@@ -80,13 +102,6 @@ next to the model name.
 † With the built-in speed test (a short message). Rustie reads your message, files and chat
 history in blocks rather than word by word, so the first word arrives sooner; longer and more
 complex requests take a little more.
-
-**Rustie Balanced vs the original Qwen2.5-1.5B:** about **2.3× smaller**, **2.7× less RAM** and
-**more than 2× faster** even on complex tasks, on the same iPhone 16.
-
-\* Estimated, not measured: at that size the original model is at the limit of the memory iOS
-gives an app on an iPhone 16, so it would most likely not load at all. All of Rustie's figures
-are measured on the device.
 
 **Battery.** In Automatic mode, during very complex tasks, the iPhone 16 battery dropped by
 **at most one bar**.
