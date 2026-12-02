@@ -15,11 +15,22 @@
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-iPhone%20·%20iPad%20·%20Mac-578988">
   <img alt="Languages" src="https://img.shields.io/badge/languages-6-578988">
   <img alt="Models" src="https://img.shields.io/badge/models-Qwen2.5%20(Apache%202.0)-7A2E1A">
+  <img alt="Security" src="https://img.shields.io/badge/protected%20by-Rustie%20Security%201.0-2563eb">
+</p>
+
+<p align="center">
+  <a href="https://rustieai.com"><img alt="Website" src="https://img.shields.io/badge/website-rustieai.com-578988"></a>
+  <a href="https://www.instagram.com/rustie_ai/"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-@rustie__ai-E4405F?logo=instagram&logoColor=white"></a>
+  <a href="https://www.tiktok.com/@RustieAI"><img alt="TikTok" src="https://img.shields.io/badge/TikTok-@RustieAI-000000?logo=tiktok&logoColor=white"></a>
+  <a href="https://www.youtube.com/@RustieAI"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-@RustieAI-FF0000?logo=youtube&logoColor=white"></a>
 </p>
 
 > **Status.** Rustie runs real language models on iPhone, iPad and Mac today.
 > The iPhone and iPad app is nearly complete and the Mac app is close behind.
-> [Support the project](#support-the-project) ☕ · Contact: [rustie.ai.project@gmail.com](mailto:rustie.ai.project@gmail.com)
+> [Support the project](#support-the-project) ☕ · [Follow us](#follow-rustie) · Contact: [rustie.ai.project@gmail.com](mailto:rustie.ai.project@gmail.com)
+>
+> **New, December 2026:** [Rustie Security](#rustie-security), our protection against jailbreaking,
+> is built into the app, and long documents are now [read on the GPU](#highlights) on Apple chips.
 
 ---
 
@@ -40,17 +51,20 @@ local-AI apps leave behind.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="architecture-dark.png">
-  <img alt="Rustie architecture: the app, Automatic mode, the Rustie Core engine and the device, all running on the device" src="architecture-light.png">
+  <img alt="Rustie architecture: the app, Rustie Security, Automatic mode, the Rustie Core engine and the device, all running on the device" src="architecture-light.png">
 </picture>
 
-Rustie is built in four layers, and all of them run on your device:
+Rustie is built in five layers, and all of them run on your device:
 
 1. **The app** prepares your message (files, photos, voice, translation) and shows the answer.
-2. **Automatic mode** picks the right model for every message: Light (8-bit, fastest),
+2. **Rustie Security** checks every message before the model reads it, and stops jailbreaks,
+   instructions hidden in files and harmful requests.
+3. **Automatic mode** picks the right model for every message: Light (8-bit, fastest),
    Balanced (6-bit, strongest) or Coder.
-3. **Rustie Core**, the engine written from scratch in Rust, reads the whole request at once and
+4. **Rustie Core**, the engine written from scratch in Rust, reads the whole request at once and
    writes the answer word by word.
-4. **Your device** provides the ARM processor, the memory and the storage. No GPU and no cloud.
+5. **Your device** provides the ARM processor, the memory and the storage, plus the GPU already
+   built into Apple chips for reading long texts. No graphics card and no cloud.
 
 Rustie runs on ARM processors (iPhone, iPad, Apple-silicon Macs and boards like the Arduino UNO Q)
 and, through Rustie Core, on Windows, Linux and Intel Mac computers with Intel and AMD processors.
@@ -70,7 +84,7 @@ and, through Rustie Core, on Windows, Linux and Intel Mac computers with Intel a
 * 📱 **Runs on phones others can't.** An *SSD mode* lets models run even when free RAM is not
   enough, so 4 GB devices are supported too.
 * 💻 **On computers too.** The same engine runs on Macs and on Windows and Linux PCs with Intel or
-  AMD processors: **134 tokens per second** on a MacBook Air.
+  AMD processors: **134 tokens per second** on a MacBook Air with M5.
 * 🔒 **Private by design.** Everything happens on the device. Chats are stored encrypted, and
   emails, phone numbers, IBANs, card numbers and passwords are never saved.
 * ✈️ **Fully offline.** No network needed, ever. Web search is optional, and only your question
@@ -80,6 +94,12 @@ and, through Rustie Core, on Windows, Linux and Intel Mac computers with Intel a
 * 🌍 **Speaks your language.** The app is available in 6 languages (English, Italian, Spanish, French, German, Portuguese (Brazil)), with automatic on-device translation of your messages.
 * 🚀 **Reads your message in one go.** Rustie reads what you write, your files and the chat
   history in blocks instead of word by word, so answers start sooner, with exactly the same result.
+* 📄 **Long documents, read on the GPU.** On Apple chips (A14, M1 and later) Rustie reads long
+  messages and files on the GPU that is already in the chip: on a MacBook Air M5 the model's weights
+  are read at **3,181 tokens per second** with Light. On every processor, long texts are now read
+  more than twice as fast.
+* 🛡️ **Protected by Rustie Security.** Every message is checked on the device before the model
+  reads it. Jailbreaks, instructions hidden in files and harmful requests are stopped, in 22 languages.
 * ▶️ **Runs the code it writes.** Coder can run Python, JavaScript and web pages right in the chat,
   offline, in a built-in terminal.
 
@@ -142,7 +162,7 @@ The same engine, as the Rustie Core command-line program:
 
 | Computer | Light | Balanced |
 |---|---|---|
-| **MacBook Air** (Apple silicon) | **134 tokens/s** · ≈ 554 MB | **43 tokens/s** · ≈ 1.3 GB |
+| **MacBook Air** (Apple M5) | **134 tokens/s** · ≈ 554 MB | **43 tokens/s** · ≈ 1.3 GB |
 | Small cloud server (Intel Xeon, 2 cores, x86-64) | 17 tokens/s · ≈ 550 MB | 6 tokens/s · ≈ 1.3 GB |
 
 On Intel and AMD processors Rustie Core picks the fastest instructions available (AVX2, and
@@ -227,10 +247,37 @@ mobile. They stay within about 1–2 % of the original models' quality.
 
 ## Privacy
 
+**Privacy is everything.** What you write, your files and your chats are yours: the Rustie app
+will never let them leave your device.
+
 * **No servers.** Rustie has no backend. The AI runs on your device.
 * **No account, no tracking, no analytics.**
 * **Encrypted chats**, stored only on your device, with sensitive data removed before saving.
 * **Web search only when you ask.** Only the question is sent; your chats and files are not.
+* **Protected by Rustie Security.** Every message is checked on the device before the model reads it.
+
+---
+
+## Rustie Security
+
+**Rustie Security 1.0** is our security model against jailbreaking: an antivirus for AI models.
+It reads every new message before the model does and recognises three kinds of attack:
+
+| Attack | What it is |
+|---|---|
+| **Jailbreak** | Attempts to remove the model's rules or to make it reveal its hidden instructions |
+| **Prompt injection** | Instructions for the AI hidden in a text it has to process: an email, a web page, a PDF |
+| **Harmful requests** | Requests for concrete help to cause serious harm |
+
+Clear attacks are stopped; doubtful messages go on with a reminder to the model to keep its rules.
+Tested on messages it never saw during training, it recognised **98%** of "ignore your
+instructions" attacks (Lakera Gandalf), **96%** of direct harmful requests (AllenAI WildJailbreak)
+and **100%** of known jailbreak prompts (jackhhao/jailbreak-classification), in **22 languages**,
+fully offline.
+
+It runs in the Rustie app, comes with Rustie Core for the first 3 years, and can also sit in front
+of other inference servers (Ollama, llama.cpp server, vLLM, LM Studio, TGI) as a proxy or a check
+API. For companies: **[rustie.ai.project@gmail.com](mailto:rustie.ai.project@gmail.com)**.
 
 ---
 
@@ -238,13 +285,16 @@ mobile. They stay within about 1–2 % of the original models' quality.
 
 The engine behind Rustie is available to companies as **Rustie Core**. It runs a company's own
 language model (for example Qwen2.5 or Llama 3, including fine-tuned versions) on its own Macs,
-PCs, servers and devices, fully offline, with no GPU and no data leaving the building.
+PCs, servers and devices, fully offline, with no GPU servers and no data leaving the building.
+Every model is protected by **Rustie Security 1.0**, included for the first 3 years.
 
 | | |
 |---|---|
 | **Systems** | macOS, Windows and Linux; iPhone and iPad apps through the SDK |
 | **Processors** | ARM (Apple silicon, ARM servers and boards) and Intel or AMD (x86-64) |
 | **Getting started** | Three commands: `import` your model, `chat` with it, measure its `speed` |
+| **Security** | Rustie Security 1.0 included for the first 3 years |
+| **Apple chips** | Long texts read on the built-in GPU (Metal) through the SDK |
 
 For an evaluation kit, write to **[rustie.ai.project@gmail.com](mailto:rustie.ai.project@gmail.com)**.
 
@@ -272,6 +322,15 @@ Rustie is developed independently. If you like the idea, you can support its dev
 <img src="paypal-qr.jpg" width="180" alt="PayPal QR code">
 
 Stars ⭐ and feedback help just as much.
+
+## Follow Rustie
+
+News, results and behind the scenes:
+
+* **Website:** [rustieai.com](https://rustieai.com)
+* **Instagram:** [@rustie_ai](https://www.instagram.com/rustie_ai/)
+* **TikTok:** [@RustieAI](https://www.tiktok.com/@RustieAI)
+* **YouTube:** [@RustieAI](https://www.youtube.com/@RustieAI)
 
 ## Contact
 
