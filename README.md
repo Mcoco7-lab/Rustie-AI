@@ -22,6 +22,7 @@
   <a href="https://rustieai.com"><img alt="Website" src="https://img.shields.io/badge/website-rustieai.com-578988"></a>
   <a href="https://www.instagram.com/rustie_ai/"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-@rustie__ai-E4405F?logo=instagram&logoColor=white"></a>
   <a href="https://www.tiktok.com/@RustieAI"><img alt="TikTok" src="https://img.shields.io/badge/TikTok-@RustieAI-000000?logo=tiktok&logoColor=white"></a>
+  <a href="https://x.com/manuel64839762"><img alt="X" src="https://img.shields.io/badge/X-@manuel64839762-000000?logo=x&logoColor=white"></a>
   <a href="https://www.youtube.com/@RustieAI"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-@RustieAI-FF0000?logo=youtube&logoColor=white"></a>
 </p>
 
@@ -31,6 +32,10 @@
 >
 > **New, December 2026:** [Rustie Security](#rustie-security), our protection against jailbreaking,
 > is built into the app, and long documents are now [read on the GPU](#highlights) on Apple chips.
+>
+> **New, December 2026:** Rustie Core now runs on **x86-64**, so on **Windows and Linux** PCs with Intel
+> and AMD processors. First test on a real Windows laptop: **74 tokens per second** on the processor
+> alone ([details](#on-computers)). Rustie is also coming soon to **Android**.
 
 ---
 
@@ -84,7 +89,8 @@ and, through Rustie Core, on Windows, Linux and Intel Mac computers with Intel a
 * 📱 **Runs on phones others can't.** An *SSD mode* lets models run even when free RAM is not
   enough, so 4 GB devices are supported too.
 * 💻 **On computers too.** The same engine runs on Macs and on Windows and Linux PCs with Intel or
-  AMD processors: **134 tokens per second** on a MacBook Air with M5.
+  AMD processors: **134 tokens per second** on a MacBook Air with M5 and **74 tokens per second** on a
+  Windows laptop with an Intel Core 7 240H, on the processor alone.
 * 🔒 **Private by design.** Everything happens on the device. Chats are stored encrypted, and
   emails, phone numbers, IBANs, card numbers and passwords are never saved.
 * ✈️ **Fully offline.** No network needed, ever. Web search is optional, and only your question
@@ -163,11 +169,29 @@ The same engine, as the Rustie Core command-line program:
 | Computer | Light | Balanced |
 |---|---|---|
 | **MacBook Air** (Apple M5) | **134 tokens/s** · ≈ 554 MB | **43 tokens/s** · ≈ 1.3 GB |
+| **Windows laptop** (Intel Core 7 240H, 10 cores, x86-64) | **74 tokens/s** · ≈ 549 MB | **22 tokens/s** · ≈ 1.3 GB |
 | Small cloud server (Intel Xeon, 2 cores, x86-64) | 17 tokens/s · ≈ 550 MB | 6 tokens/s · ≈ 1.3 GB |
 
 On Intel and AMD processors Rustie Core picks the fastest instructions available (AVX2, and
 AVX-VNNI on recent Intel chips) by itself. A desktop PC with more cores is faster than the small
 server above.
+
+#### x86-64: Windows and Linux
+
+The first test on a real Windows PC: an MSI laptop with an **Intel Core 7 240H** (10 cores,
+16 threads), 16 GB of RAM and Windows 11, with the Rustie Core command-line program and 8 threads.
+**Processor only:** the laptop's NVIDIA RTX 5060 was not used.
+
+| On the Windows laptop | Light (Qwen2.5 0.5B) | Balanced (Qwen2.5 1.5B) |
+|---|---|---|
+| Writing | **74.1 tokens/s** (13 ms per token) | **22.4 tokens/s** (45 ms per token) |
+| Reading a 4-page text (2,000 tokens) | **11.1 s** (181 tokens/s) | **41.4 s** (48 tokens/s) |
+| Model loading | 0.2 s | 0.6 s |
+| RAM in use | **549 MB** | **1.3 GB** |
+| Original 16-bit weights alone | 0.98 GB | 3.08 GB |
+| Memory saved vs the original | **−44 %** | **−58 %** |
+
+The same program runs on Linux x86-64, and on Windows 10 and 11.
 
 ---
 
@@ -177,7 +201,7 @@ server above.
 |---|---|---|
 | **Light** | Quick questions, chatting, short texts | Every supported device |
 | **Balanced** | Explanations, writing, summaries, documents | 6 GB of RAM and up |
-| **Automatic** *(recommended)* | Rustie picks Light or Balanced for each message | Devices with enough RAM |
+| **Automatic** *(recommended)* | Rustie picks Light, Balanced or Coder for each message | Devices with enough RAM |
 | **Coder** *(optional download)* | Writing, fixing and explaining code in about 90 languages | 6 GB of RAM and up |
 
 The models are based on the open Qwen2.5 family (Apache 2.0) and are optimized by Rustie for
@@ -291,7 +315,8 @@ Every model is protected by **Rustie Security 1.0**, included for the first 3 ye
 | | |
 |---|---|
 | **Systems** | macOS, Windows and Linux; iPhone and iPad apps through the SDK |
-| **Processors** | ARM (Apple silicon, ARM servers and boards) and Intel or AMD (x86-64) |
+| **Processors** | ARM (Apple silicon, ARM servers and boards) and Intel or AMD (x86-64), tested on Windows 11 |
+| **Models** | Qwen2 and Qwen2.5 of every size (Instruct, Coder, Math), DeepSeek-R1-Distill-Qwen, Llama 3, SmolLM2; Llama 3.1 and later experimental |
 | **Getting started** | Three commands: `import` your model, `chat` with it, measure its `speed` |
 | **Security** | Rustie Security 1.0 included for the first 3 years |
 | **Apple chips** | Long texts read on the built-in GPU (Metal) through the SDK |
@@ -330,6 +355,7 @@ News, results and behind the scenes:
 * **Website:** [rustieai.com](https://rustieai.com)
 * **Instagram:** [@rustie_ai](https://www.instagram.com/rustie_ai/)
 * **TikTok:** [@RustieAI](https://www.tiktok.com/@RustieAI)
+* **X:** [@manuel64839762](https://x.com/manuel64839762)
 * **YouTube:** [@RustieAI](https://www.youtube.com/@RustieAI)
 
 ## Contact
