@@ -320,10 +320,30 @@ Every model is protected by **Rustie Security 1.0**, included for the first 3 ye
 |---|---|
 | **Systems** | macOS, Windows and Linux; iPhone and iPad apps through the SDK |
 | **Processors** | ARM (Apple silicon, ARM servers and boards) and Intel or AMD (x86-64), tested on Windows 11 |
-| **Models** | Qwen2, Qwen2.5 and Qwen3 of every size (Instruct, Coder, Math), DeepSeek-R1-Distill-Qwen, Llama 3, SmolLM2; mixture-of-experts models (Qwen3-MoE, Qwen2-MoE) and Llama 3.1 and later experimental |
+| **Models** | Qwen2, Qwen2.5, Qwen3 and Qwen3.5 of every size (Instruct, Coder, Math; Qwen3.5 text only), DeepSeek-R1-Distill-Qwen, Llama 3, SmolLM2; mixture-of-experts models (Qwen3-MoE, Qwen2-MoE) and Llama 3.1 and later experimental |
 | **Getting started** | Three commands: `import` your model, `chat` with it, measure its `speed` |
 | **Security** | Rustie Security 1.0 included for the first 3 years |
 | **Apple chips** | Long texts read on the built-in GPU (Metal) through the SDK |
+
+### Technologies
+
+A single program written in Rust, with the techniques of the most advanced inference engines, built
+to run on the hardware you already have.
+
+| Technology | What it brings |
+|---|---|
+| **NEON + SDOT** *(ARM)* | The 8-bit dot-product instructions of Apple and ARM chips: up to 25% faster writing on a MacBook Air M5 |
+| **AVX2 + AVX-VNNI** *(Intel · AMD)* | The vector instructions of Intel and AMD processors, picked by itself at startup on every PC |
+| **Group-wise quantization** | 5, 6 and 8-bit weights: models 2 to 3 times smaller than the original, with a quality check included |
+| **Batched prefill** | Messages and documents are read many words at a time, so every weight leaves memory once per block |
+| **8-bit KV cache** | The memory of the conversation takes a quarter of the space it would need with 32-bit numbers |
+| **Tiled attention** | Grouped-query attention with online softmax, split across every core of the processor |
+| **SSD mode** | Memory-mapped models: bigger than the RAM, and once running almost as fast (14.3 vs 14.6 tokens/s on an iPhone 16) |
+| **Gated DeltaNet** *(Qwen3.5)* | Linear attention with fixed memory: after 4 pages, writing slows down by 17% instead of 60% |
+| **Mixture-of-Experts** *(experimental)* | Only the experts chosen for each word do the work; the others stay on the SSD until they are needed |
+| **Metal GPU** *(Apple)* | Long texts read on the GPU built into Apple chips, checked against the processor the first time |
+| **Rustie Security 1.0** | Every message is checked for jailbreaks and prompt injection before the model reads it |
+| **Pure Rust** | No AI frameworks and no dependencies: one small program, memory-safe and with no runtime pauses |
 
 For an evaluation kit, write to **[rustie.ai.project@gmail.com](mailto:rustie.ai.project@gmail.com)**.
 
