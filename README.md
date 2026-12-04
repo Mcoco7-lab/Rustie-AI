@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="logo.png" width="160" alt="Rustie logo">
+  <img src="logo.png" width="160" alt="Rustie AI logo">
 </p>
 
-<h1 align="center">Rustie</h1>
+<h1 align="center">Rustie AI</h1>
 
 <p align="center">
-  <b>A private AI that lives on your iPhone, iPad and Mac.</b><br>
+  <b>Rustie, a private AI that lives on your device: iPhone, iPad and Mac first, then as many devices as possible.</b><br>
   <i>“Better to wear out than to Rust out.”</i>
 </p>
 
@@ -26,7 +26,7 @@
   <a href="https://www.youtube.com/@RustieAI"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-@RustieAI-FF0000?logo=youtube&logoColor=white"></a>
 </p>
 
-> **Status.** Rustie runs real language models on iPhone, iPad and Mac today.
+> **Status.** Rustie AI runs real language models on iPhone, iPad and Mac today.
 > The iPhone and iPad app is nearly complete and the Mac app is close behind.
 > [Support the project](#support-the-project) ☕ · [Follow us](#follow-rustie) · Contact: [rustie.ai.project@gmail.com](mailto:rustie.ai.project@gmail.com)
 >
@@ -40,6 +40,9 @@
 ---
 
 ## What Rustie is
+
+**Rustie AI** is the project and the company; **Rustie** is its app. Rustie Core, Rustie Security and
+Coder are part of Rustie AI too.
 
 Rustie is an AI assistant that runs **entirely on your device**. There is no server, no account and
 no subscription, and nothing you write leaves your phone. It works in airplane mode, in the
@@ -82,8 +85,8 @@ and, through Rustie Core, on Windows, Linux and Intel Mac computers with Intel a
 
 * ⚡ **Up to 56 tokens per second on an iPhone 16.** That is faster than most people can read,
   with answers that start almost immediately.
-* 🪶 **Light on memory.** Light uses about 570 MB of RAM on an iPhone 16, Balanced about 1.2 GB,
-  and Coder stays under 260 MB even on very complex programming tasks.
+* 🪶 **Light on memory.** On an iPhone 16 Light uses about 570 MB of RAM, Automatic about 750 MB,
+  Balanced about 1.2 GB and Coder about 1.3 GB.
 * 🔋 **Gentle on the battery.** In Automatic mode, very complex tasks cost at most one battery
   bar on an iPhone 16.
 * 📱 **Runs on phones others can't.** An *SSD mode* lets models run even when free RAM is not
@@ -121,7 +124,7 @@ weights, next to Rustie's Balanced and Automatic modes on the same **iPhone 16**
 | | Original Qwen2.5-1.5B | Rustie Balanced | Rustie Automatic |
 |---|---|---|---|
 | Size on disk | ~3.1 GB | **1.32 GB** (2.3× smaller) | 1.85 GB (Light + Balanced) |
-| RAM in use | 3.3 GB or more | **≈ 1.2 GB** (2.7× less) | **≈ 1.8 GB** (both models ready) |
+| RAM in use | 3.3 GB or more | **≈ 1.2 GB** (2.7× less) | **≈ 750 MB** (both models ready, part on the SSD) |
 | Speed | ~7 tokens/s at best\* | **16 tokens/s** on complex tasks (2.3× faster) | **44 tokens/s** (6× faster) |
 | Runs on an iPhone 16 | most likely not\* | ✓ | ✓ |
 | Hard questions answered by | the 1.5B model | the 1.5B model | the 1.5B model |
@@ -133,7 +136,7 @@ are measured on the device.
 
 In short: **Balanced** gives the same model in less than half the space and RAM, more than twice
 as fast. **Automatic** keeps the same quality on hard questions and answers everyday ones much
-faster, using more RAM because both models are ready.
+faster, with both models ready and part of the larger one on the SSD, so it needs even less RAM.
 
 ### Rustie models
 
@@ -143,8 +146,8 @@ Measured on a standard **iPhone 16**, with no cloud and no special hardware:
 |---|---|---|---|---|
 | **Light** | **40 tokens/s** (peak **56.5 tokens/s**) | **0.1 s**† | **≈ 570 MB** | 529 MB |
 | **Balanced**, complex tasks | **16 tokens/s** | **2 s** | **≈ 1.2 GB** | 1.32 GB |
-| **Automatic** | **44 tokens/s** | **2 s** | **≈ 1.8 GB** (both models ready) | Light + Balanced |
-| **Coder**, very complex programming tasks | **19 tokens/s** | 4–5 s | **≤ 260 MB** | 1.32 GB |
+| **Automatic** | **44 tokens/s** | **2 s** | **≈ 750 MB** (both models ready, part on the SSD) | Light + Balanced |
+| **Coder**, very complex programming tasks | **19 tokens/s** | 4–5 s | **≈ 1.3 GB** | 1.32 GB |
 
 *RAM in use* is the memory the app actually occupies while it answers, as shown live in the app
 next to the model name.
@@ -336,7 +339,7 @@ ready. Star ⭐ the repository to follow the project.
 
 ## Support the project
 
-Rustie is developed independently. If you like the idea, you can support its development:
+Rustie AI is developed independently. If you like the idea, you can support its development:
 
 <p>
   <a href="https://www.paypal.com/paypalme/ManuelCocomazzi370"><img alt="Donate with PayPal" src="https://img.shields.io/badge/Donate-PayPal-0070BA?logo=paypal&logoColor=white"></a>
@@ -348,7 +351,7 @@ Rustie is developed independently. If you like the idea, you can support its dev
 
 Stars ⭐ and feedback help just as much.
 
-## Follow Rustie
+## Follow Rustie AI
 
 News, results and behind the scenes:
 
@@ -367,4 +370,4 @@ Questions, collaborations or press: **[rustie.ai.project@gmail.com](mailto:rusti
 ## License and credits
 
 * Models based on [Qwen2.5](https://huggingface.co/Qwen) by Alibaba Cloud, Apache License 2.0.
-* Rustie engine and app: © Manuel Cocomazzi. All rights reserved.
+* Rustie AI (the Rustie app, Rustie Core, Rustie Security and Coder): © Manuel Cocomazzi. All rights reserved.
