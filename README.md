@@ -90,9 +90,10 @@ and, through Rustie Core, on Windows, Linux and Intel Mac computers with Intel a
 * 🔋 **Gentle on the battery.** In Automatic mode, very complex tasks cost at most one battery
   bar on an iPhone 16.
 * 📱 **Runs on phones others can't.** An *SSD mode* lets models run even when free RAM is not
-  enough, so 4 GB devices are supported too.
+  enough, so 4 GB devices are supported too. Once running, a model on the SSD writes almost as fast
+  as in RAM: **14.3 vs 14.6 tokens/s** for Balanced on an iPhone 16.
 * 💻 **On computers too.** The same engine runs on Macs and on Windows and Linux PCs with Intel or
-  AMD processors: **134 tokens per second** on a MacBook Air with M5 and **74 tokens per second** on a
+  AMD processors: **168 tokens per second** on a MacBook Air with M5 and **74 tokens per second** on a
   Windows laptop with an Intel Core 7 240H, on the processor alone.
 * 🔒 **Private by design.** Everything happens on the device. Chats are stored encrypted, and
   emails, phone numbers, IBANs, card numbers and passwords are never saved.
@@ -171,7 +172,7 @@ The same engine, as the Rustie Core command-line program:
 
 | Computer | Light | Balanced |
 |---|---|---|
-| **MacBook Air** (Apple M5) | **134 tokens/s** · ≈ 554 MB | **43 tokens/s** · ≈ 1.3 GB |
+| **MacBook Air** (Apple M5) | **168 tokens/s** · ≈ 554 MB | **51 tokens/s** · ≈ 1.3 GB |
 | **Windows laptop** (Intel Core 7 240H, 10 cores, x86-64) | **74 tokens/s** · ≈ 549 MB | **22 tokens/s** · ≈ 1.3 GB |
 | Small cloud server (Intel Xeon, 2 cores, x86-64) | 17 tokens/s · ≈ 550 MB | 6 tokens/s · ≈ 1.3 GB |
 
@@ -319,7 +320,7 @@ Every model is protected by **Rustie Security 1.0**, included for the first 3 ye
 |---|---|
 | **Systems** | macOS, Windows and Linux; iPhone and iPad apps through the SDK |
 | **Processors** | ARM (Apple silicon, ARM servers and boards) and Intel or AMD (x86-64), tested on Windows 11 |
-| **Models** | Qwen2 and Qwen2.5 of every size (Instruct, Coder, Math), DeepSeek-R1-Distill-Qwen, Llama 3, SmolLM2; Llama 3.1 and later experimental |
+| **Models** | Qwen2, Qwen2.5 and Qwen3 of every size (Instruct, Coder, Math), DeepSeek-R1-Distill-Qwen, Llama 3, SmolLM2; mixture-of-experts models (Qwen3-MoE, Qwen2-MoE) and Llama 3.1 and later experimental |
 | **Getting started** | Three commands: `import` your model, `chat` with it, measure its `speed` |
 | **Security** | Rustie Security 1.0 included for the first 3 years |
 | **Apple chips** | Long texts read on the built-in GPU (Metal) through the SDK |
