@@ -14,7 +14,7 @@
   <img alt="Runs" src="https://img.shields.io/badge/runs-100%25%20on%20device-578988">
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-iPhone%20·%20iPad%20·%20Mac-578988">
   <img alt="Languages" src="https://img.shields.io/badge/languages-6-578988">
-  <img alt="Models" src="https://img.shields.io/badge/models-Qwen2.5%20(Apache%202.0)-7A2E1A">
+  <img alt="Models" src="https://img.shields.io/badge/models-Qwen2.5%20·%20Qwen3.6%20(Apache%202.0)-7A2E1A">
   <img alt="Security" src="https://img.shields.io/badge/protected%20by-Rustie%20Security%201.0-2563eb">
 </p>
 
@@ -36,13 +36,17 @@
 > **New, December 2026:** Rustie Core now runs on **x86-64**, so on **Windows and Linux** PCs with Intel
 > and AMD processors. First test on a real Windows laptop: **74 tokens per second** on the processor
 > alone ([details](#on-computers)). Rustie is also coming soon to **Android**.
+>
+> **Preview, December 2026:** [Rustie Power](#rustie-power) runs **Qwen3.6-35B-A3B**, a
+> 35-billion-parameter model, on a **MacBook Air with 16 GB of RAM**: **9.9 tokens per second**
+> in less than **12 GB** of memory, fully offline.
 
 ---
 
 ## What Rustie is
 
-**Rustie AI** is the project and the company; **Rustie** is its app. Rustie Core, Rustie Security and
-Coder are part of Rustie AI too.
+**Rustie AI** is the project and the company; **Rustie** is its app. Rustie Core, Rustie Security,
+Coder and Rustie Power are part of Rustie AI too.
 
 Rustie is an AI assistant that runs **entirely on your device**. There is no server, no account and
 no subscription, and nothing you write leaves your phone. It works in airplane mode, in the
@@ -112,6 +116,8 @@ and, through Rustie Core, on Windows, Linux and Intel Mac computers with Intel a
   reads it. Jailbreaks, instructions hidden in files and harmful requests are stopped, in 22 languages.
 * ▶️ **Runs the code it writes.** Coder can run Python, JavaScript and web pages right in the chat,
   offline, in a built-in terminal.
+* 🔥 **A 35B model on a laptop.** With mixture-of-experts and SSD streaming, Rustie Power runs a
+  35-billion-parameter model on a MacBook Air with 16 GB of RAM ([details](#rustie-power)).
 
 ---
 
@@ -207,9 +213,59 @@ The same program runs on Linux x86-64, and on Windows 10 and 11.
 | **Balanced** | Explanations, writing, summaries, documents | 6 GB of RAM and up |
 | **Automatic** *(recommended)* | Rustie picks Light, Balanced or Coder for each message | Devices with enough RAM |
 | **Coder** *(optional download)* | Writing, fixing and explaining code in about 90 languages | 6 GB of RAM and up |
+| **Power** *(Mac, coming soon)* | Complete programs, simulations and step-by-step reasoning | Macs with Apple silicon and 16 GB of RAM |
 
-The models are based on the open Qwen2.5 family (Apache 2.0) and are optimized by Rustie for
-mobile. They stay within about 1–2 % of the original models' quality.
+Light, Balanced and Coder are based on the open Qwen2.5 family (Apache 2.0) and are optimized by
+Rustie for mobile. They stay within about 1–2 % of the original models' quality. Power is based on
+Qwen3.6-35B-A3B (Apache 2.0).
+
+---
+
+## Rustie Power
+
+**Rustie Power** is an extension of the Rustie app for Mac. It runs **Qwen3.6-35B-A3B**, an open
+model with 35 billion parameters built for programming and reasoning, on a MacBook Air with
+16 GB of RAM, fully offline.
+
+| | Original Qwen3.6-35B-A3B | With Rustie Core |
+|---|---|---|
+| Parameters | 35 billion, 3 billion active per word | The same |
+| Model file | 69.3 GB (16-bit, text model) | **28.5 GB** (2.4× smaller) |
+| Memory to run it | at least 69.3 GB | **less than 12 GB** |
+| On a MacBook Air with 16 GB | it doesn't fit | **9.9 tokens/s** |
+
+Measured on a MacBook Air with Apple M5 (16 GB of RAM) with the Rustie Core command-line program,
+in SSD mode with 4 threads. The original weights are those published by Qwen (71.9 GB in all, of
+which 69.3 GB for the text model; Rustie reads text only). Reading long messages and files takes
+longer, because the model is large and is read from the SSD.
+
+**Two technologies make it fit:**
+
+* **Mixture-of-Experts.** Each layer of the model has 256 experts: for every word a router picks
+  the 8 best suited, plus a shared expert that is always on. 3 billion parameters out of 35 do the
+  work: the knowledge of a big model, at the speed of a small one.
+* **SSD streaming.** The model stays on the Mac's SSD. Rustie Core reads only the experts each word
+  needs, and macOS keeps the most used ones in memory. With more RAM, more experts stay in memory
+  and fewer are read from the disk.
+
+**In the app:**
+
+* **Complete programs and simulations.** Ask for a program, a game or a physics simulation:
+  Rustie Power writes it in full, and the app runs it in its own window with ▶ Run, offline.
+* **Reasoning on demand.** Turn it on in Settings and the model thinks step by step before
+  answering: more accurate on code and maths, a little slower. The reasoning stays folded above
+  the answer.
+* **Its own look.** With Power on, the app turns dark with the glow of molten metal, and the
+  Rustie Power icon can be chosen for the Dock.
+* **The model file stays on the Mac.** Nothing is downloaded and nothing leaves the computer:
+  Rustie reads the model from the SSD.
+
+Scores published by Qwen for the original model: **73.4** on SWE-bench Verified, **51.5** on
+Terminal-Bench 2.0, **80.4** on LiveCodeBench v6 and **92.7** on AIME 2026
+([model card](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)). Rustie Power uses a compressed
+version of the same model, which we have not run on these benchmarks.
+
+Rustie Power is in testing and is not available for download yet.
 
 ---
 
@@ -254,7 +310,8 @@ mobile. They stay within about 1–2 % of the original models' quality.
 ### Make it yours
 * Light, dark or automatic theme, with a separate theme for Coder.
 * **Six app icons**: automatic, light and dark, in a classic and a Coder version. The automatic
-  icons follow light and dark mode on the Home Screen and in the Dock.
+  icons follow light and dark mode on the Home Screen and in the Dock. On Mac there is a seventh,
+  the Rustie Power icon.
 * Seven font styles (a modern one by default, plus serif, rounded and monospaced), an edge light
   that shows the device load, and haptics.
 * An animated opening and a guided first setup covering language, name and model.
@@ -263,6 +320,8 @@ mobile. They stay within about 1–2 % of the original models' quality.
 * A native Mac app with a sidebar, a compact message bar (press Enter to send) and keyboard
   shortcuts.
 * A model menu with icons, and a Dock icon that follows the system theme.
+* **Rustie Power** *(coming soon)*: a 35-billion-parameter model for code, simulations and
+  reasoning, with its own dark theme ([details](#rustie-power)).
 
 ### Smart and careful
 * **Overheating protection** slows Rustie down if the device gets hot, and a notice tells you
@@ -320,7 +379,7 @@ Every model is protected by **Rustie Security 1.0**, included for the first 3 ye
 |---|---|
 | **Systems** | macOS, Windows and Linux; iPhone and iPad apps through the SDK |
 | **Processors** | ARM (Apple silicon, ARM servers and boards) and Intel or AMD (x86-64), tested on Windows 11 |
-| **Models** | Qwen2, Qwen2.5, Qwen3 and Qwen3.5 of every size (Instruct, Coder, Math; Qwen3.5 text only), DeepSeek-R1-Distill-Qwen, Llama 3, SmolLM2; mixture-of-experts models (Qwen3-MoE, Qwen2-MoE) and Llama 3.1 and later experimental |
+| **Models** | Qwen2, Qwen2.5, Qwen3 and Qwen3.5 of every size (Instruct, Coder, Math; Qwen3.5 text only), DeepSeek-R1-Distill-Qwen, Llama 3, SmolLM2; mixture-of-experts models: Qwen3.6-35B-A3B (tested on a 16 GB MacBook Air), with Qwen3-MoE, Qwen2-MoE and Llama 3.1 and later experimental |
 | **Getting started** | Three commands: `import` your model, `chat` with it, measure its `speed` |
 | **Security** | Rustie Security 1.0 included for the first 3 years |
 | **Apple chips** | Long texts read on the built-in GPU (Metal) through the SDK |
@@ -340,7 +399,8 @@ to run on the hardware you already have.
 | **Tiled attention** | Grouped-query attention with online softmax, split across every core of the processor |
 | **SSD mode** | Memory-mapped models: bigger than the RAM, and once running almost as fast (14.3 vs 14.6 tokens/s on an iPhone 16) |
 | **Gated DeltaNet** *(Qwen3.5)* | Linear attention with fixed memory: after 4 pages, writing slows down by 17% instead of 60% |
-| **Mixture-of-Experts** *(experimental)* | Only the experts chosen for each word do the work; the others stay on the SSD until they are needed |
+| **Mixture-of-Experts** | Only the experts chosen for each word do the work: Qwen3.6-35B-A3B uses 3 billion of its 35 billion parameters per word |
+| **SSD streaming** | The experts stay on the SSD and are read only when a word needs them: a 28.5 GB model runs in less than 12 GB of memory |
 | **Metal GPU** *(Apple)* | Long texts read on the GPU built into Apple chips, checked against the processor the first time |
 | **Rustie Security 1.0** | Every message is checked for jailbreaks and prompt injection before the model reads it |
 | **Pure Rust** | No AI frameworks and no dependencies: one small program, memory-safe and with no runtime pauses |
@@ -390,5 +450,5 @@ Questions, collaborations or press: **[rustie.ai.project@gmail.com](mailto:rusti
 
 ## License and credits
 
-* Models based on [Qwen2.5](https://huggingface.co/Qwen) by Alibaba Cloud, Apache License 2.0.
-* Rustie AI (the Rustie app, Rustie Core, Rustie Security and Coder): © Manuel Cocomazzi. All rights reserved.
+* Models based on [Qwen2.5 and Qwen3.6](https://huggingface.co/Qwen) by Alibaba Cloud, Apache License 2.0.
+* Rustie AI (the Rustie app, Rustie Core, Rustie Security, Coder and Rustie Power): © Manuel Cocomazzi. All rights reserved.
